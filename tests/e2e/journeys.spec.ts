@@ -1,4 +1,36 @@
 import { test, expect } from "@playwright/test";
+test("direct access keeps demo changes isolated by browser", async ({
+  page,
+  browser,
+  baseURL,
+}) => {
+  const other = await browser.newContext({ baseURL });
+  try {
+    const result = await page.goto("/orders/PT-1003");
+    expect(result?.status()).toBe(200);
+    expect(result?.headers()["www-authenticate"]).toBeUndefined();
+    const update = await page.request.post("/api/orders/PT-1003/actions", {
+      data: { action: "ADVANCE", actor: "Demo visitor", version: 0 },
+    });
+    expect(update.status()).toBe(200);
+    const lookup = {
+      data: { reference: "PT-1003", email: "mei.tanaka@example.com" },
+    };
+    expect(
+      (await (await page.request.post("/api/tracking", lookup)).json()).stage,
+    ).toBe("DOCS_CHECKED");
+    const visitor = await other.newPage();
+    await visitor.goto("/orders/PT-1003");
+    await expect(visitor.locator(".timeline")).not.toContainText(
+      "Demo visitor",
+    );
+    expect(
+      (await (await other.request.post("/api/tracking", lookup)).json()).stage,
+    ).toBe("RECEIVED");
+  } finally {
+    await other.close();
+  }
+});
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => {
     throw error;

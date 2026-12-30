@@ -2,7 +2,7 @@
 
 A local document operations desk. Search all orders, combine stage and deadline filters, pick ten cases for today, and advance or pause work with a permanent activity trail. Customers can check a single request on `/track`.
 
-**Local evaluation only.** Staff pages and mutation routes are unauthenticated. Anyone who can reach them can see orders and change them. A typed operator name is attribution by convention. Keep the server on a trusted machine.
+**Local mode.** Staff pages and mutation routes are unauthenticated. Anyone who can reach them can see orders and change them. A typed operator name is attribution by convention. Keep the server on a trusted machine.
 
 ## Quick start
 
@@ -80,8 +80,8 @@ Codex generated the implementation, migrations, tests and documentation from the
 
 The npm overrides for `@prisma/config` pin patched releases of Effect and deepmerge-ts. Revisit these when upgrading Prisma. Run setup on an empty database and exercise migrations after changing them.
 
-## Private hosted demo
+## Public sample demo
 
-Run one Node 24 instance with a persistent volume mounted at `/data`. Install with `npm ci --include=dev` and retain the CLI tools at runtime. Build with `npx prisma generate && npm run build`. Set `PAPERTRAIL_DB=file:/data/papertrail.db` and a unique random secret `PAPERTRAIL_DEMO_PASSWORD` in the host environment. Prefer at least 24 random characters. Startup rejects blank passwords and control characters. Use `npm run start:hosted` so migrations and the repeatable import run after the volume is mounted. The host supplies `PORT`.
+[Open PaperTrail](https://papertrail-production-3998cc77.up.railway.app/) directly. No login is required. Only use fictional information. On Railway, or when `PAPERTRAIL_PUBLIC_DEMO=1`, a 24-hour HTTP-only cookie identifies a browser session. The first edit copies the seeded orders into that session's workspace. Tracking and staff pages share the same session. Expired demo copies are cleaned up on a later visitor's first edit. Local orders and earlier private demo history stay separate.
 
-Expose only over HTTPS. The shared HTTP Basic username is `demo`. The password protects the entire demo including tracking. Everyone with the password can modify sample orders. Use synthetic data only. Local startup remains unchanged without these variables.
+Use one Node 24 instance with a volume mounted at `/data`. Set `PAPERTRAIL_DB=file:/data/papertrail.db`, keep dev dependencies at runtime for Prisma and tsx, build with `npx prisma generate && npm run build`, and run `npm run start:hosted`. Use HTTPS. This public demo has no staff authentication and is unsuitable for real records.

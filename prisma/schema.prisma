@@ -9,7 +9,8 @@ datasource db {
 
 model Order {
   id           Int            @id @default(autoincrement())
-  reference    String         @unique
+  reference    String
+  workspace    String         @default("")
   customerName String
   email        String
   service      String
@@ -24,6 +25,7 @@ model Order {
   updatedAt    DateTime       @updatedAt
   history      OrderHistory[]
 
+  @@unique([workspace, reference])
   @@index([stage])
 }
 

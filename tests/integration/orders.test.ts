@@ -26,7 +26,7 @@ function change(body: unknown, reference = "PT-1001") {
 }
 const read = (reference = "PT-1001") =>
   db.order.findUniqueOrThrow({
-    where: { reference },
+    where: { workspace_reference: { workspace: "", reference } },
     include: { history: { orderBy: { id: "asc" } } },
   });
 it("rejects bad input and unknown orders", async () => {

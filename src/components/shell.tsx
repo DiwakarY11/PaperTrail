@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { APP_TODAY } from "@/lib/config";
+import { publicDemo } from "@/lib/demo";
 import { Brand, date } from "./shared";
 export default function Shell({
   children,
@@ -39,7 +40,15 @@ export default function Shell({
           </span>
         </div>
       </header>
-      <main className="wrap">{children}</main>
+      <main className="wrap">
+        {publicDemo && (
+          <p className="mb-3 text-sm">
+            Sample data · Changes are visible in this browser for up to 24
+            hours. Use fictional names and notes.
+          </p>
+        )}
+        {children}
+      </main>
     </>
   );
 }
