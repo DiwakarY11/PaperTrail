@@ -79,3 +79,9 @@ Codex generated the implementation, migrations, tests and documentation from the
 ## Dependency maintenance
 
 The npm overrides for `@prisma/config` pin patched releases of Effect and deepmerge-ts. Revisit these when upgrading Prisma. Run setup on an empty database and exercise migrations after changing them.
+
+## Private hosted demo
+
+Run one Node 24 instance with a persistent volume mounted at `/data`. Install with `npm ci --include=dev` and retain the CLI tools at runtime. Build with `npx prisma generate && npm run build`. Set `PAPERTRAIL_DB=file:/data/papertrail.db` and a random secret `PAPERTRAIL_DEMO_PASSWORD` (24–128 printable ASCII characters without spaces) in the host environment. Use `npm run start:hosted` so migrations and the repeatable import run after the volume is mounted. The host supplies `PORT`.
+
+Expose only over HTTPS. The shared HTTP Basic username is `demo`. The password protects the entire demo including tracking. Everyone with the password can modify sample orders. Use synthetic data only. Local startup remains unchanged without these variables.
