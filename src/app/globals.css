@@ -488,3 +488,97 @@ tbody tr:has(td:first-child a) {
 table[aria-label*="priorities"] tr {
   cursor: auto;
 }
+@media (max-width: 1180px) {
+  table,
+  tbody {
+    display: block;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  tbody tr {
+    display: grid;
+    border-top: 1px solid var(--line);
+    padding: 16px 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    align-items: start;
+  }
+  tbody td,
+  tbody td:first-child {
+    white-space: normal;
+    padding: 0;
+    border: 0;
+  }
+  table[aria-label="Orders"] td:nth-child(9) {
+    display: none;
+  }
+  table[aria-label="Orders"] td:nth-child(5):before {
+    content: "Received ";
+  }
+  table[aria-label="Orders"] td:nth-child(6):before {
+    content: "Due ";
+  }
+  table[aria-label="Orders"] td:nth-child(8):before {
+    content: "Needed by ";
+  }
+  td:before {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  table[aria-label*="priorities"] td:first-child:before {
+    content: "Rank ";
+    display: inline;
+  }
+  table[aria-label*="priorities"] td:nth-child(4):before {
+    content: "Effective deadline";
+  }
+  table[aria-label*="priorities"] td:nth-child(6):before {
+    content: "Next action";
+  }
+}
+@media (max-width: 800px) {
+  .tile {
+    display: none;
+  }
+  .search {
+    width: 100%;
+  }
+  tbody tr {
+    padding: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 13px;
+  }
+  .badge {
+    font-size: 11.5px;
+    padding: 4px 7px;
+  }
+  table[aria-label="Orders"] td:nth-child(7) {
+    grid-area: 2 / 1;
+  }
+  table[aria-label="Orders"] td:nth-child(3) {
+    grid-area: 3 / 1;
+  }
+  table[aria-label="Orders"] td:nth-child(5) {
+    grid-area: 4 / 1;
+  }
+  table[aria-label="Orders"] td:nth-child(6) {
+    grid-area: 3 / 2;
+  }
+  table[aria-label="Orders"] td:nth-child(8) {
+    grid-area: 4 / 2;
+  }
+}
+@media (max-width: 370px) {
+  .badge {
+    white-space: normal;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
