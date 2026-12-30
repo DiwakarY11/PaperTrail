@@ -13,7 +13,10 @@
     "test": "vitest run",
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:reset": "prisma migrate reset --force --skip-generate --skip-seed && npm run db:seed",
+    "setup": "prisma generate && node prisma/ensure.mjs && prisma migrate deploy && npm run db:seed && npm test"
   },
   "dependencies": {
     "next": "^16.1.0",
