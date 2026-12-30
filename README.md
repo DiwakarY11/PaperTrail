@@ -18,7 +18,7 @@ npm run setup
 npm run dev
 ```
 
-Open http://localhost:3000.
+**Live Application:** [Open PaperTrail](https://papertrail-production-3998cc77.up.railway.app/)
 
 The setup command initializes the database, imports sample data and runs automated Vitest tests.
 
