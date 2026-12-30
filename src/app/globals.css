@@ -383,3 +383,108 @@ small {
     font-size: 13px;
   }
 }
+dt {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+dd,
+label {
+  font-weight: 550;
+}
+label input,
+label textarea {
+  font-weight: 400;
+  margin-top: 6px;
+}
+.search input {
+  margin: 0;
+}
+.progress {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.progress li {
+  flex: 1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  position: relative;
+}
+.progress span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background: #e9edf5;
+  margin: 0 auto 8px;
+  position: relative;
+  z-index: 1;
+}
+.progress li + li:before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: #e4e9f2;
+}
+.progress .reached span,
+.progress li.reached:before {
+  background: var(--blue);
+  color: white;
+}
+.progress [aria-current] {
+  color: var(--blue);
+  font-weight: 650;
+}
+.timeline {
+  margin-left: 6px;
+}
+.timeline li {
+  border-left: 2px solid var(--line);
+  position: relative;
+  padding: 0 0 22px 22px;
+  overflow-wrap: anywhere;
+}
+.timeline li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.timeline li:before {
+  content: "";
+  background: var(--blue);
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+@media (max-width: 600px) {
+  .progress {
+    display: grid;
+    gap: 9px;
+  }
+  .progress li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress span {
+    margin: 0;
+  }
+  .progress li + li:before {
+    display: none;
+  }
+}
+tbody tr:has(td:first-child a) {
+  cursor: pointer;
+}
+table[aria-label*="priorities"] tr {
+  cursor: auto;
+}
