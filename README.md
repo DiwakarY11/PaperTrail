@@ -75,3 +75,7 @@ Codex generated the implementation, migrations, tests and documentation from the
 - **New tool and learning experience (draft)** — Identify a tool that was actually new to you. Describe what you tried, what surprised you and how you verified your understanding.
 - **Personal verification and AI review (draft)** — Record what you reviewed, ran or changed yourself and any additional AI use.
 - **Approximate time spent (draft)** — Add your own time and a short breakdown.
+
+## Dependency maintenance
+
+The npm overrides for `@prisma/config` pin patched releases of Effect and deepmerge-ts. Revisit these when upgrading Prisma. Run setup on an empty database and exercise migrations after changing them.
