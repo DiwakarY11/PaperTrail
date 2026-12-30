@@ -7,10 +7,9 @@ if (!url?.startsWith("file:") || !isAbsolute(url.slice(5))) {
     "Set PAPERTRAIL_DB to an absolute file: path on a mounted volume.",
   );
 }
-if (!/^[!-~]{24,128}$/.test(process.env.PAPERTRAIL_DEMO_PASSWORD ?? "")) {
-  throw new Error(
-    "Set a random 24–128 character ASCII demo password without spaces.",
-  );
+const password = process.env.PAPERTRAIL_DEMO_PASSWORD;
+if (!password?.trim() || /\p{Cc}/u.test(password)) {
+  throw new Error("Set a nonblank demo password without control characters.");
 }
 // Never create a missing mount directory on the ephemeral application disk.
 closeSync(openSync(url.slice(5), "a"));
