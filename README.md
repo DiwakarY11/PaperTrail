@@ -14,16 +14,17 @@ Open Orders or Track your document. Try PT-1003 with mei.tanaka@example.com.
 Setup generates Prisma Client, ensures the SQLite file exists, deploys migrations, imports missing references and runs Vitest. Repeat safely. Startup never seeds. To restore the demo explicitly, stop the server and run npm run db:reset. This destroys local orders and history. npm run db:seed alone preserves progress.
 
 Verification
-Command Purpose
-npm test Domain regressions and temporary SQLite integration suite
-npm run test:integration Route validation, race, history, rollback and tracking
-npm run check Strict types, ESLint, Prettier and Vitest
-npm run build then npm start Production build and server
-npx playwright install chromium then npm run build then npm run test:e2e Browser journeys on port 3281, independent of the dev server
+Command	Purpose
+npm test	Domain regressions and temporary SQLite integration suite
+npm run test:integration	Route validation, race, history, rollback and tracking
+npm run check	Strict types, ESLint, Prettier and Vitest
+npm run build then npm start	Production build and server
+npx playwright install chromium then npm run build then npm run test:e2e	Browser journeys on port 3281, independent of the dev server
 On Windows with Edge installed, use $env:PW_CHANNEL="msedge" in PowerShell to use Edge instead of downloading Chromium. Browser tests start their own production server, so rebuild after changes. Test helpers apply the checked-in SQL to fresh temporary files using Node's built-in SQLite module, which may emit an experimental warning. Playwright leaves its disposable database in the OS temporary directory. Never use real customer data for this demo.
 
 How it works
 Next.js App Router keeps pages and endpoints together. React handles filters and form state. Tailwind utilities, CSS and Lucide provide layout and controls. Native inputs, selects and delivery confirmation keep the interaction surface small. Strict TypeScript checks internal contracts and Zod validates untrusted input. Prisma maps typed queries to local SQLite, so setup stays small and transactions are real.
+
 
 src/app contains the staff list, priorities and detail pages, customer tracking and POST routes. src/components contains shared displays and interactive controls.
 src/lib/domain owns deadlines, transitions and queue order. src/lib/services reads and writes through Prisma. Only explicit public fields leave the tracking endpoint. It requires both normalized values on one row, returns a generic mismatch and disables caching.
@@ -72,5 +73,4 @@ The npm overrides for @prisma/config pin patched releases of Effect and deepmerg
 Public sample demo
 Open PaperTrail directly. No login is required. Only use fictional information. On Railway, or when PAPERTRAIL_PUBLIC_DEMO=1, a 24-hour HTTP-only cookie identifies a browser session. The first edit copies the seeded orders into that session's workspace. Tracking and staff pages share the same session. Expired demo copies are cleaned up on a later visitor's first edit. Local orders and earlier private demo history stay separate.
 
-Use one Node 24 instance with a volume mounted at /data. Set PAPERTRAIL_DB=file:/data/papertrail.db, keep dev dependencies at runtime for Prisma and tsx, build with npx prisma generate && npm run build, and run npm run start:hosted. Use HTTPS. This public demo has no staff authentication and is unsuitable for real records.
-
+Use one Node 24 instance with a volume mounted at /data. Set PAPERTRAIL_DB=file:/data/papertrail.db, keep dev dependencies at runtime for Prisma and tsx, build with npx prisma generate && npm run build, and run npm run start:hosted. Use HTT
