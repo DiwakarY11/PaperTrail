@@ -76,19 +76,19 @@ Codex generated the implementation, migrations, tests and documentation from the
 
 Prisma ORM was new to me. I learned it through official documentation and AI-assisted examples. Initially, I was confused about the difference between migrations, seeding and client generation. I also learned how transactions maintain consistency between order updates and activity history.
 
-AI usage and verification
+-AI usage and verification
 
 I used Codex for implementation, debugging, testing and documentation. I reviewed the business logic, deadline calculations, stage transitions and test cases.
 
 One issue in the AI-generated implementation was a migration failure caused by a missing SQLite file. This was resolved by creating the database file before applying migrations.
 
-Limitations and future improvements
+-Limitations and future improvements
 
 The application currently lacks authentication and production-level security. Given more time, I would add role-based access, deadline notifications, pagination and PostgreSQL support.
 
 Time spent
 
-Approximately [actual hours] hours, including requirement analysis, learning, development, testing and documentation
+Approximately 5 hours, including requirement analysis, learning, development, testing and documentation
 ## Dependency maintenance
 
 The npm overrides for `@prisma/config` pin patched releases of Effect and deepmerge-ts. Revisit these when upgrading Prisma. Run setup on an empty database and exercise migrations after changing them.
