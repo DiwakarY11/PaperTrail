@@ -31,7 +31,11 @@ export function getWorkingDaysRemaining(today: string, due: string): number {
     if (isWorkingDay(iso(t))) count++;
   return count;
 }
-export function getOrderRisk(stage: Stage, due: string, today: string) {
+export function getOrderRisk(
+  stage: Stage,
+  due: string,
+  today: string,
+): "DELIVERED" | "LATE" | "AT_RISK" | "ON_TRACK" {
   utc(due);
   utc(today);
   if (stage === "DELIVERED") return "DELIVERED";
@@ -48,7 +52,11 @@ export function describeDeadline(due: string, today: string) {
 }
 export function assess(order: Order & { version: number }, today: string) {
   const due = calculateDueDate(order);
-  const risk = getOrderRisk(order.stage, due, today);
+  const risk: ReturnType<typeof getOrderRisk> = getOrderRisk(
+    order.stage,
+    due,
+    today,
+  );
   const early = !!order.neededBy && order.neededBy < due;
   return {
     ...order,
